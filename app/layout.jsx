@@ -4,6 +4,7 @@ import './scenes.css';
 import './blog.css';
 import './local-scenes.css';
 import './app.css';
+import './portfolio.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Reveal from '@/components/Reveal';

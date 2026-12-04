@@ -79,6 +79,7 @@ export default function AppShell(){
       <div className="sheet-head"><strong>MrPPC<span>.pk</span></strong><button type="button" className="sheet-close" aria-label="Close menu" onClick={()=>setSheet(false)}>{Icon.close}</button></div>
       <div className="sheet-quick">
         <Link href="/blog/" aria-current={active('/blog/')?'page':undefined}>Blog</Link>
+        <Link href="/portfolio/" aria-current={active('/portfolio/')?'page':undefined}>Portfolio</Link>
         <Link href="/our-approach/" aria-current={active('/our-approach/')?'page':undefined}>Our approach</Link>
         <Link href="/about/" aria-current={active('/about/')?'page':undefined}>About Syed</Link>
         <Link href="/contact/" aria-current={active('/contact/')?'page':undefined}>Contact</Link>
