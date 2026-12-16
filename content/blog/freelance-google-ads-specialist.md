@@ -134,7 +134,7 @@ If you want the best freelance Google Ads specialist, look for long experience, 
 
 **Local and international.** I work from Scheme 3, Rawalpindi, near Islamabad, with clients in Pakistan, the UK, US, UAE and Saudi Arabia.
 
-See my [Google Ads service page](/services/google-ads/), learn what a [Google Ads expert](/blog/google-ads-expert/) does week to week, the skills of a [Google Ads specialist](/blog/google-ads-specialist/), or when to hire a [Google Ads consultant](/blog/google-ads-consultant/) instead. For local businesses, my guide to choosing a [PPC expert in Islamabad](/blog/ppc-expert-in-islamabad/) covers the wider decision.
+See my page for hiring a [Google Ads expert in Pakistan](/services/google-ads/), learn what a [Google Ads expert](/blog/google-ads-expert/) does week to week, the skills of a [Google Ads specialist](/blog/google-ads-specialist/), or when to hire a [Google Ads consultant](/blog/google-ads-consultant/) instead. For local businesses, my guide to choosing a [PPC expert in Islamabad](/blog/ppc-expert-in-islamabad/) covers the wider decision.
 
 ## Hire a freelance Google Ads specialist
 

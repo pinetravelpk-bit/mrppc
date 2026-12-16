@@ -100,7 +100,7 @@ If someone searches for "root canal treatment Islamabad" and lands on your homep
 
 ### 3. Track the right conversions
 
-If Google cannot see which clicks became leads, it cannot optimise for them. Track form submissions, calls and WhatsApp clicks properly. I explain this in more detail on my [Google Ads service page](/services/google-ads/).
+If Google cannot see which clicks became leads, it cannot optimise for them. Track form submissions, calls and WhatsApp clicks properly. I explain this in more detail on my page for hiring a [Google Ads expert in Pakistan](/services/google-ads/).
 
 ### 4. Narrow your location and schedule
 

@@ -126,7 +126,7 @@ The best Google Ads consultant combines deep platform knowledge with the ability
 
 **Local and remote.** I work from Scheme 3, Rawalpindi, meet Islamabad clients in person and consult remotely for businesses across Pakistan and abroad.
 
-Learn more on my [Google Ads service page](/services/google-ads/), see the day to day work of a [Google Ads expert](/blog/google-ads-expert/) or the technical skills of a [Google Ads specialist](/blog/google-ads-specialist/), or read the hiring guide for a [freelance Google Ads specialist](/blog/freelance-google-ads-specialist/). If budget is your first question, start with [how much Google Ads costs in Pakistan](/blog/google-ads-cost-in-pakistan/).
+Learn more on my page for hiring a [Google Ads expert in Pakistan](/services/google-ads/), see the day to day work of a [Google Ads expert](/blog/google-ads-expert/) or the technical skills of a [Google Ads specialist](/blog/google-ads-specialist/), or read the hiring guide for a [freelance Google Ads specialist](/blog/freelance-google-ads-specialist/). If budget is your first question, start with [how much Google Ads costs in Pakistan](/blog/google-ads-cost-in-pakistan/).
 
 ## Book a Google Ads consultation
 
