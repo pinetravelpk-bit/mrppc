@@ -1,0 +1,7 @@
+// After rendering: make posters, write lib/videos.json for the site, and gather TikTok files with captions.
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {execFileSync} from 'node:child_process';import ffmpeg from 'ffmpeg-static';import {ALL} from './topics.mjs';
+const D=path.join(process.env.STUDIO_WORK||'work','dist','web'),J='../lib/videos.json';const old=fs.existsSync(J)?JSON.parse(fs.readFileSync(J)):{};const out={};
+const secs=f=>{const t=execFileSync(process.execPath,['-e',`const r=require('child_process').spawnSync(${JSON.stringify(ffmpeg)},['-i',${JSON.stringify(f)}]);process.stdout.write(r.stderr.toString().match(/Duration: ([\\d:.]+)/)[1])`]).toString().split(':');return t[0]*3600+t[1]*60+ +t[2]};
+for(const T of await ALL()){const m=path.join(D,T.id+'.mp4');if(!fs.existsSync(m)){console.log('not rendered:',T.id);continue}const j=path.join(D,T.id+'.jpg'),w=path.join(D,T.id+'.webp');if(!fs.existsSync(w)||fs.statSync(w).mtimeMs<fs.statSync(j).mtimeMs)execFileSync(ffmpeg,['-y','-loglevel','error','-i',j,'-vf','scale=1280:-2','-quality','80',w]);
+  const v=crypto.createHash('md5').update(fs.readFileSync(m)).digest('hex').slice(0,8);out[T.id]={title:T.title,description:T.desc,seconds:+secs(m).toFixed(1),date:old[T.id]?.v===v?old[T.id].date:new Date().toISOString().slice(0,10)+'T09:00:00+05:00',v,transcript:T.web.map(s=>s.say).join(' ')}}
+fs.writeFileSync(J,JSON.stringify(out,null,1)+'\n');console.log(Object.keys(out).length,'videos in videos.json');

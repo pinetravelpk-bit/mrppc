@@ -1,0 +1,41 @@
+// Copy TikTok files with a posting order and write the captions list: node tiktok.mjs <output folder>
+import fs from 'node:fs';import path from 'node:path';
+const C=[ // id, caption, hashtags
+['google-ads','You may be paying Google for people looking for a job. Check your search terms report today.','#googleads #ppc #digitalmarketing'],
+['google-ads-expert-in-islamabad','Islamabad businesses: check this one Google Ads setting before you spend more.','#islamabad #googleads #smallbusinesspakistan'],
+['meta-ads','Stop pressing Boost. Do this instead.','#facebookads #instagramads #metaads'],
+['tiktok-ads','This ad had 2 seconds to stop you.','#tiktokads #hooks #contentmarketing'],
+['meta-ads-expert-in-islamabad','Never reply "please call" to a price question.','#whatsappbusiness #salestips #islamabad'],
+['google-ads-cost-in-pakistan','Your Google Ads budget in 20 seconds. Example numbers, use your own.','#googleads #pakistanbusiness #marketingbudget'],
+['facebook-ads-vs-google-ads','Facebook or Google? Tell us what you sell in the comments.','#facebookads #googleads #marketingtips'],
+['home','Clicks but no customers? It is usually one of these three.','#ppc #googleads #leadgeneration'],
+['ppc-expert-in-islamabad','Ask this before you hire any PPC expert.','#ppcexpert #islamabad #hiringtips'],
+['tiktok-ads-expert-in-islamabad','3 TikTok video ideas you can film today in Islamabad.','#islamabad #tiktokforbusiness #videoideas'],
+['google-ads-expert','One question that catches a fake Google Ads expert.','#googleads #marketingtips #ppcexpert'],
+['amazon-ads','Work out your break even ACoS before you spend another dollar.','#amazonfba #amazonppc #amazonseller'],
+['google-ads-specialist','Two brackets that can save your Google Ads budget.','#googleads #keywords #ppctips'],
+['freelance-google-ads-specialist','Never give a freelancer your Google Ads password.','#freelancer #googleads #businesstips'],
+['etsy-ads','Your first photo decides the click on Etsy.','#etsyseller #etsytips #productphotography'],
+['services','You might be advertising on the wrong app.','#digitalmarketing #onlineads #smallbusiness'],
+['ebay-ads','Do not click accept on that ad rate yet.','#ebayseller #promotedlistings #ebaytips'],
+['youtube-ads','You always skip. So do your customers.','#youtubeads #videomarketing #advertising'],
+['amazon-ppc-guide-for-pakistani-sellers','Amazon sellers in Pakistan: watch TACoS, not only ACoS.','#amazonpakistan #amazonppc #amazonfba'],
+['portfolio','Your ad is fine. Open your website on your phone.','#landingpage #webdesign #websitetips'],
+['google-ads-consultant','You may not need an agency at all.','#consultant #googleads #businesstips'],
+['linkedin-ads','LinkedIn ads are not expensive. Bad targeting is.','#linkedinads #b2bmarketing #leadgeneration'],
+['microsoft-ads','Your competitors probably forgot about Bing.','#bingads #microsoftads #ppc'],
+['display-remarketing','They looked. They left. Bring them back, politely.','#remarketing #retargeting #displayads'],
+['youtube-ads-expert-in-islamabad','One filming day, four video ads.','#videomarketing #islamabad #youtubeads'],
+['microsoft-ads-expert-in-islamabad','Your ads may be running at 3 am for your customer.','#softwarehouse #islamabad #b2b'],
+['amazon-ads-expert-in-islamabad','Give your Amazon launch a deadline.','#amazonfba #productlaunch #islamabad'],
+['linkedin-ads-expert-in-islamabad','Stop asking strangers to book a call.','#b2bsales #linkedintips #softwarehouse'],
+['etsy-ads-expert-in-islamabad','New Etsy shop? Do this before you run ads.','#etsyshop #etsyseller #handmade'],
+['ebay-ads-expert-in-islamabad','New eBay client? Touch nothing for two weeks.','#ebayseller #virtualassistant #islamabad'],
+['display-ads-expert-in-islamabad','Same banner for 30 days? Change the story.','#displayads #remarketing #marketingtips'],
+['our-approach','You probably launched that campaign too early.','#marketingstrategy #ppc #businesstips'],
+['about','Do you know who is really running your ads?','#ppcexpert #rawalpindi #digitalmarketing'],
+['blog','18 free PPC guides. No sign up.','#learnppc #googleads #freeguide'],
+['contact','One WhatsApp message before you spend more on ads.','#ppc #islamabad #rawalpindi']];
+export const ORDER=C.map(x=>x[0]);
+const out=process.argv[2];if(out){fs.mkdirSync(out,{recursive:true});let t='MrPPC.pk TikTok captions\r\n\r\nFile numbers are the suggested posting order, one a day.\r\nTurn on the "AI-generated content" label when you post, because the voice is AI.\r\nPut https://mrppc.pk in your TikTok bio: most videos say "link in bio".\r\n\r\n';let n=0;
+ C.forEach(([id,c,h],i)=>{const f=path.join(process.env.STUDIO_WORK||'work','dist/tiktok',id+'.mp4');const name=String(i+1).padStart(2,'0')+'-'+id+'.mp4';if(fs.existsSync(f)){fs.copyFileSync(f,path.join(out,name));n++}t+=`${name}\r\n${c}\r\n${h} #mrppc\r\n\r\n`});fs.writeFileSync(path.join(out,'CAPTIONS.txt'),t);console.log(n,'of',C.length,'files copied')}

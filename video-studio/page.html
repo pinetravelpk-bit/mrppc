@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><canvas id="c"></canvas>
+<script type="module">
+import {Muxer,ArrayBufferTarget} from '/video-studio/node_modules/mp4-muxer/build/mp4-muxer.mjs';import {draw,load} from '/video-studio/engine.js';
+const cv=document.getElementById('c');
+const prep=async(job,w,h)=>{cv.width=w;cv.height=h;for(const f of ['800 40px Manrope','700 40px Manrope','500 40px "DM Sans"','600 40px "DM Sans"','700 40px "DM Sans"','800 40px "DM Sans"'])await document.fonts.load(f);if(!document.fonts.check('800 40px Manrope'))throw new Error('fonts not loaded');for(const s of job.scenes){if(s.img)await load(s.img);if(s.p?.i)for(const [x]of s.p.i)await load('/public/portfolio/'+x+'.webp')}return cv.getContext('2d',{alpha:false})};
+window.still=async(job,tim,w,h,t,name,q=.9)=>{const x=await prep(job,w,h);draw(x,job,tim,t);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',q));await fetch('/put/'+name,{method:'POST',body:b})};
+window.film=async(job,tim,w,h,name,fps=30)=>{const x=await prep(job,w,h);const target=new ArrayBufferTarget();const mux=new Muxer({target,video:{codec:'avc',width:w,height:h,frameRate:fps},fastStart:'in-memory'});let err;
+ const enc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>err=e});enc.configure({codec:'avc1.640028',width:w,height:h,bitrate:9e6,framerate:fps,latencyMode:'quality'});
+ const n=Math.round(tim.total*fps);for(let i=0;i<n;i++){if(err)throw err;draw(x,job,tim,i/fps);const f=new VideoFrame(cv,{timestamp:i*1e6/fps,duration:1e6/fps});enc.encode(f,{keyFrame:i%60===0});f.close();if(enc.encodeQueueSize>6)await new Promise(r=>enc.addEventListener('dequeue',r,{once:true}))}
+ await enc.flush();mux.finalize();await fetch('/put/'+name,{method:'POST',body:target.buffer});return n};
+window.ready=1;
+</script>

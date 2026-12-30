@@ -1,3 +1,4 @@
+import ExplainerVideo from '@/components/ExplainerVideo';
 import Link from 'next/link';
 import {projects,industries} from '@/lib/portfolio';
 import {siteUrl} from '@/lib/services';
@@ -34,7 +35,7 @@ export default function Portfolio(){const hero=['pinetravel','txmed','hirecook',
       <div><strong>3</strong><span>Build stacks: WordPress, Next.js and custom code</span></div>
     </div></section>
 
-    <section className="section light" id="projects"><div className="wrap">
+    <ExplainerVideo id="portfolio"/><section className="section light" id="projects"><div className="wrap">
       <div className="section-heading"><div><p className="eyebrow">SELECTED WORK</p><h2>Built for real businesses.<br/><span>Ready for real ad traffic.</span></h2></div><p>Filter by industry. Tap a screenshot to see it larger.<br/>Each card shows the main conversion and the ad platforms that suit that kind of site.</p></div>
       <PortfolioGrid projects={projects} industries={industries}/>
       <p className="pf-credit">Websites designed and developed by <a href={IC} target="_blank" rel="noopener">Inventive Clicks</a>. Ad platform suggestions are Syed Mudassir Shah's view of what suits each type of business, not a list of campaigns run.</p>

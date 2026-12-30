@@ -1,3 +1,4 @@
+import ExplainerVideo from '@/components/ExplainerVideo';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {getPosts,getPost,formatDate} from '@/lib/blog';
@@ -25,7 +26,7 @@ export default async function Post({params}){const {slug}=await params;const p=g
       <div className="post-byline"><span className="monogram">SM</span><div><strong><Link href="/about/">Syed Mudassir Shah</Link></strong><span>PPC expert · {p.readMinutes} min read</span><span>Published {formatDate(p.date)}{p.updated!==p.date?` · Updated ${formatDate(p.updated)}`:''}</span></div></div></div>
       <PostCover post={p} large/></div></section>
     <section className="section light post-body-section"><div className="wrap post-layout">
-      <article className="post-article">{p.parts.map((part,i)=>part.graphic?<div className="post-graphic" key={i}><Graphic g={part.graphic}/></div>:<div key={i} className="post-prose" dangerouslySetInnerHTML={{__html:part.html}}/>)}</article>
+      <article className="post-article"><ExplainerVideo id={p.slug} inPost/>{p.parts.map((part,i)=>part.graphic?<div className="post-graphic" key={i}><Graphic g={part.graphic}/></div>:<div key={i} className="post-prose" dangerouslySetInnerHTML={{__html:part.html}}/>)}</article>
       <aside className="post-aside">{p.toc.length>2&&<nav className="post-toc" aria-label="On this page"><p>On this page</p><ol>{p.toc.map(t=><li key={t.id}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol></nav>}
         <div className="post-help"><p className="eyebrow">NEED A HAND?</p><strong>{svc?`Talk to a ${svc.name} expert`:'Talk to a PPC expert'}</strong><p>Free account review from Syed. No obligation.</p><a className="button" href={telHref}>Call {business.phone}</a><a className="button outline" href={business.whatsapp} rel="noopener">WhatsApp</a>{svc&&<Link className="text-link" href={`/services/${svc.slug}/`}>{svc.name} service</Link>}</div></aside>
     </div></section>

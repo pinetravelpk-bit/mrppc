@@ -1,0 +1,13 @@
+.explainer{background:#0a1b2c;color:#fff;padding:72px 0;border-block:1px solid #ffffff14}
+.explainer-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:52px;align-items:center}
+.explainer h2{font-size:clamp(1.7rem,2.9vw,2.7rem);line-height:1.1;margin:12px 0 14px;color:#fff}
+.explainer-grid p{color:#b6c2d1}.explainer-grid .eyebrow{color:#c5f943}
+.explainer-frame{border-radius:20px;overflow:hidden;background:#061321;aspect-ratio:16/9;box-shadow:0 26px 60px #0006;border:1px solid #ffffff1f}
+.explainer-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.explainer-transcript{margin-top:18px;font-size:.95rem}
+.explainer-transcript summary{cursor:pointer;font-weight:700;color:#c5f943;min-height:44px;display:flex;align-items:center;gap:8px}
+.explainer-transcript summary::after{content:'+';font-size:1.2em}.explainer-transcript[open] summary::after{content:'−'}
+.explainer-transcript p{line-height:1.65;margin-top:4px}
+.explainer-post{margin:0 0 34px}.explainer-post .explainer-frame{box-shadow:0 14px 34px #06132126}
+.explainer-label{font-weight:700;margin:0 0 12px}.explainer-post .explainer-transcript{margin-top:8px}.explainer-post .explainer-transcript summary{color:#4d6b00}
+@media(max-width:860px){.explainer{padding:48px 0}.explainer-grid{grid-template-columns:1fr;gap:24px}.explainer-frame{border-radius:14px}}

@@ -20,7 +20,7 @@ async function networkFirst(req,fallbackToOffline){const c=await caches.open(PAG
 
 async function cacheFirst(req){const c=await caches.open(STATIC);const hit=await c.match(req);if(hit)return hit;const res=await fetch(req);if(res.ok)c.put(req,res.clone());return res}
 
-self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==location.origin)return;if(url.pathname==='/sw.js')return;
+self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==location.origin)return;if(url.pathname==='/sw.js'||url.pathname.startsWith('/videos/'))return;
   if(req.mode==='navigate'){e.respondWith(networkFirst(req,true));return}
   if(url.pathname.startsWith('/_next/static/')||url.pathname.startsWith('/assets/')||url.pathname.startsWith('/icons/')||/\.(woff2?|png|webp|svg|jpg|jpeg|gif|ico)$/.test(url.pathname)){e.respondWith(cacheFirst(req));return}
   e.respondWith(networkFirst(req,false))});
